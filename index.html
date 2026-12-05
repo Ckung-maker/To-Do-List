@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List ฉบับหัดทำ</title>
+  <style>
+    /* ส่วนตกแต่งหน้าตา (CSS) */
+    body {
+      font-family: sans-serif;
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: white;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    /* คลาสสำหรับขีดฆ่าข้อความเมื่อทำเสร็จ */
+    .completed {
+      text-decoration: line-through;
+      color: #888;
+    }
+    .delete-btn {
+      background-color: #dc3545;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>สิ่งที่ต้องทำ (To-Do List)</h2>
+
+  <!-- ส่วนรับข้อมูล (HTML) -->
+  <div class="input-group">
+    <input type="text" id="taskInput" placeholder="พิมพ์สิ่งที่ต้องทำ...">
+    <button onclick="addTask()">เพิ่ม</button>
+  </div>
+
+  <!-- พื้นที่แสดงรายการ -->
+  <ul id="taskList"></ul>
+
+  <script>
+    // ส่วนการทำงานของระบบ (JavaScript)
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const taskText = input.value.trim();
+
+      // ถ้าไม่ได้พิมพ์อะไร ให้แจ้งเตือน
+      if (taskText === "") {
+        alert("กรุณาพิมพ์รายการก่อนกดเพิ่มครับ");
+        return;
+      }
+
+      // 1. สร้างแท็ก <li> ใหม่
+      const li = document.createElement("li");
+
+      // 2. สร้างข้อความ และตั้งค่าให้คลิกเพื่อขีดฆ่าได้
+      const span = document.createElement("span");
+      span.textContent = taskText;
+      span.style.cursor = "pointer";
+      span.onclick = function() {
+        span.classList.toggle("completed");
+      };
+
+      // 3. สร้างปุ่มลบ
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "ลบ";
+      deleteBtn.className = "delete-btn";
+      deleteBtn.onclick = function() {
+        li.remove();
+      };
+
+      // 4. นำข้อความและปุ่มลบใส่ลงใน <li> แล้วนำไปต่อท้ายรายการหลัก
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+      document.getElementById("taskList").appendChild(li);
+
+      // ล้างช่องพิมพ์ให้ว่างพร้อมรับรายการถัดไป
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
